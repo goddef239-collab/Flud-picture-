@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<title>Flud.picture — DEMO</title>
+<style>
+*{box-sizing:border-box} body{margin:0;min-height:100vh;background:#090909;color:#f4f4f4;
+font-family:system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:22px}
+main{width:min(100%,440px);text-align:center;border:1px solid #6b1515;background:#130b0b;
+border-radius:18px;padding:28px 20px;box-shadow:0 0 35px #6b151544}
+.tag{display:inline-block;border:1px solid #ff4545;color:#ff6666;padding:6px 10px;border-radius:6px;
+font-size:12px;letter-spacing:2px;font-weight:800}
+h1{font-size:clamp(28px,8vw,42px);color:#ff3939;letter-spacing:2px;margin:25px 0 8px}
+.sub{color:#c9a6a6;margin:0 0 24px}.screen{background:#080808;border:1px solid #482020;border-radius:10px;padding:18px;margin:18px 0}
+.timer{font:700 34px ui-monospace,monospace;color:#ff4b4b}.label{font-size:12px;color:#a98c8c;letter-spacing:2px}
+input{width:100%;padding:14px;background:#080808;border:1px solid #754040;border-radius:8px;
+color:white;text-align:center;font-size:22px;letter-spacing:8px;outline:none}
+button{width:100%;margin-top:12px;padding:14px;border:0;border-radius:8px;background:#d92727;
+color:white;font-size:15px;font-weight:800;letter-spacing:1px}
+#msg{min-height:24px;color:#ff7777;margin-top:12px;font-size:14px}
+small{display:block;color:#9b8585;line-height:1.5;margin-top:22px}
+#exit{background:#292929;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+ <span class="tag">SIMULATION • PRANK</span>
+ <h1>Flud.picture</h1>
+ <p class="sub">Доступ временно ограничен</p>
+ <div class="screen">
+  <div class="label">СИСТЕМНЫЙ ТАЙМЕР</div>
+  <div class="timer" id="timer">00:59</div>
+ </div>
+ <div class="label" style="margin-bottom:10px">ВВЕДИТЕ PIN-КОД</div>
+ <input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="PIN-код">
+ <button id="unlock">РАЗБЛОКИРОВАТЬ</button>
+ <div id="msg"></div>
+ <small>Это шуточная демонстрация в браузере.<br>Телефон не заблокирован, данные не затрагиваются.</small>
+ <button id="exit">ВЫЙТИ ИЗ ДЕМО</button>
+</main>
+<script>
+let left=59, interval=setInterval(()=>{
+ left=Math.max(0,left-1);
+ document.getElementById('timer').textContent='00:'+String(left).padStart(2,'0');
+ if(left===0) left=59;
+},1000);
+function closeDemo(){
+ clearInterval(interval);
+ document.body.innerHTML='<main style="text-align:center"><h1 style="color:#65df91">ДЕМО ЗАВЕРШЕНО</h1><p>Телефон в порядке 🙂</p></main>';
+}
+document.getElementById('unlock').onclick=()=>{
+ const pin=document.getElementById('pin').value;
+ if(pin==='1234') closeDemo();
+ else document.getElementById('msg').textContent='Неверный PIN. Подсказка: 1234 😉';
+};
+document.getElementById('exit').onclick=closeDemo;
+document.getElementById('pin').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('unlock').click()});
+</script>
+</body>
+</html>
